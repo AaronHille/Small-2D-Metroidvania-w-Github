@@ -1,0 +1,85 @@
+[gd_scene load_steps=9 format=4 uid="uid://db1m31qyc7m3s"]
+
+[ext_resource type="Texture2D" uid="uid://sryp27rt2xfn" path="res://Sprites/Player/player sprite.png" id="1_6l7je"]
+[ext_resource type="Script" uid="uid://cbx17ojus5epl" path="res://Scripts/player.gd" id="1_jv6wh"]
+[ext_resource type="Texture2D" uid="uid://db8b0wrd7crdv" path="res://Sprites/Sheets/Wall_Sheet_UPD.png" id="2_jv6wh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x6ack"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6l7je")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jv6wh"]
+radius = 8.06226
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jv6wh"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jv6wh"]
+texture = ExtResource("2_jv6wh")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:4/0 = 0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:5/0 = 0
+6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_x6ack"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_jv6wh")
+sources/0 = SubResource("TileSetAtlasSource_jv6wh")
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+script = ExtResource("1_jv6wh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_x6ack")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(2.75, 2.75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_jv6wh")
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_x6ack")
+format = 2
+
+[node name="Floor Layer" type="TileMapLayer" parent="TileMap"]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD9/wEAAAAAAAAAAAD+/wEAAAABAAAAAAD//wEAAAACAAAAAAAAAAEAAAAAAAAAAAABAAEAAAABAAAAAAACAAEAAAACAAAAAAADAAEAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAACAAAAAAD6/wEAAAAAAAAAAAD7/wEAAAABAAAAAAD8/wEAAAACAAAAAAD3/wEAAAAAAAAAAAD4/wEAAAABAAAAAAD5/wEAAAACAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAABAAAAAAAIAAEAAAACAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAABAAAAAAALAAEAAAACAAAAAAD0/wEAAAAAAAAAAAD1/wEAAAABAAAAAAD2/wEAAAACAAAAAADz/wEAAAADAAMAAAAMAAEAAAAEAAMAAAAMAP//AAAGAAUAAAAMAAAAAAAGAAYAAADz////AAAGAAUAAADz/wAAAAAGAAYAAADz//7/AAAGAAYAAAAMAP7/AAAGAAYAAAA=")
+tile_set = SubResource("TileSet_x6ack")
