@@ -1,64 +1,77 @@
-[gd_scene load_steps=9 format=4 uid="uid://db1m31qyc7m3s"]
+[gd_scene load_steps=14 format=4 uid="uid://db1m31qyc7m3s"]
 
-[ext_resource type="Texture2D" uid="uid://sryp27rt2xfn" path="res://Sprites/Player/player sprite.png" id="1_6l7je"]
 [ext_resource type="Script" uid="uid://cbx17ojus5epl" path="res://Scripts/player.gd" id="1_jv6wh"]
-[ext_resource type="Texture2D" uid="uid://db8b0wrd7crdv" path="res://Sprites/Sheets/Wall_Sheet_UPD.png" id="2_jv6wh"]
+[ext_resource type="Texture2D" uid="uid://bwbmg3q6nh8r4" path="res://Sprites/Player/player_8x8-Sheet.png" id="2_x6ack"]
+[ext_resource type="Texture2D" uid="uid://7jl5kdb67q01" path="res://Sprites/Sheets/floorset1_8x8-Sheet.png" id="3_jv6wh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iacmt"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ev3c"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_maf8m"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huasi"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(24, 0, 8, 8)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_x6ack"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_6l7je")
+"texture": SubResource("AtlasTexture_iacmt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ev3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_maf8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huasi")
 }],
 "loop": true,
-"name": &"default",
+"name": &"new_animation",
 "speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jv6wh"]
-radius = 8.06226
+radius = 3.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jv6wh"]
+radius = 0.5
+height = 4.0
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jv6wh"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jv6wh"]
-texture = ExtResource("2_jv6wh")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x6ack"]
+texture = ExtResource("3_jv6wh")
+texture_region_size = Vector2i(8, 8)
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
 2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
 3:0/0 = 0
-3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
 4:0/0 = 0
-4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
 5:0/0 = 0
-5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:1/0 = 0
-6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:2/0 = 0
-3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:2/0 = 0
-4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:2/0 = 0
-6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-3:3/0 = 0
-3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-4:3/0 = 0
-4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:3/0 = 0
-6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:4/0 = 0
-6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:5/0 = 0
-6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-6:6/0 = 0
-6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
 
-[sub_resource type="TileSet" id="TileSet_x6ack"]
+[sub_resource type="TileSet" id="TileSet_iacmt"]
+tile_size = Vector2i(8, 8)
 physics_layer_0/collision_layer = 1
 physics_layer_0/physics_material = SubResource("PhysicsMaterial_jv6wh")
-sources/0 = SubResource("TileSetAtlasSource_jv6wh")
+sources/0 = SubResource("TileSetAtlasSource_x6ack")
 
 [node name="Node2D" type="Node2D"]
 
@@ -68,18 +81,24 @@ script = ExtResource("1_jv6wh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_x6ack")
+animation = &"new_animation"
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
-zoom = Vector2(2.75, 2.75)
+zoom = Vector2(5.5, 5.5)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+[node name="Collision_zone" type="CollisionShape2D" parent="Player"]
 shape = SubResource("CircleShape2D_jv6wh")
 
+[node name="Float_height" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_jv6wh")
+
 [node name="TileMap" type="TileMap" parent="."]
-tile_set = SubResource("TileSet_x6ack")
+tile_set = SubResource("TileSet_iacmt")
 format = 2
 
 [node name="Floor Layer" type="TileMapLayer" parent="TileMap"]
 texture_filter = 1
-tile_map_data = PackedByteArray("AAD9/wEAAAAAAAAAAAD+/wEAAAABAAAAAAD//wEAAAACAAAAAAAAAAEAAAAAAAAAAAABAAEAAAABAAAAAAACAAEAAAACAAAAAAADAAEAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAACAAAAAAD6/wEAAAAAAAAAAAD7/wEAAAABAAAAAAD8/wEAAAACAAAAAAD3/wEAAAAAAAAAAAD4/wEAAAABAAAAAAD5/wEAAAACAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAABAAAAAAAIAAEAAAACAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAABAAAAAAALAAEAAAACAAAAAAD0/wEAAAAAAAAAAAD1/wEAAAABAAAAAAD2/wEAAAACAAAAAADz/wEAAAADAAMAAAAMAAEAAAAEAAMAAAAMAP//AAAGAAUAAAAMAAAAAAAGAAYAAADz////AAAGAAUAAADz/wAAAAAGAAYAAADz//7/AAAGAAYAAAAMAP7/AAAGAAYAAAA=")
-tile_set = SubResource("TileSet_x6ack")
+position = Vector2(0, -8)
+tile_map_data = PackedByteArray("AAABAAEAAAAFAAAAABACAAEAAAAEAAAAAAADAAEAAAADAAAAAAAEAAEAAAADAAAAAAAFAAEAAAADAAAAAAD3/wEAAAAEAAAAAAD4/wEAAAAFAAAAAAAGAAEAAAADAAAAAAAHAAEAAAADAAAAAAAIAAEAAAAEAAAAAAAJAAEAAAAEAAAAAAAKAAEAAAAEAAAAAAALAAEAAAAEAAAAAAD1/wEAAAAEAAAAAAD2/wEAAAAEAAAAAADz/wEAAAAFAAAAABD0/wEAAAAEAAAAAAAMAAEAAAAFAAAAAADz/wIAAAAGAAAAABDz/wMAAAAGAAAAABD0/wIAAAADAAAAAAD0/wMAAAADAAAAAAD1/wIAAAADAAAAAAD1/wMAAAADAAAAAAD2/wIAAAADAAAAAAD2/wMAAAADAAAAAAD3/wIAAAADAAAAAAD3/wMAAAADAAAAAAD4/wIAAAADAAAAAAD4/wMAAAADAAAAAAD5/wIAAAAEAAAAAAD5/wMAAAADAAAAAAD6/wIAAAAFAAAAAAD6/wMAAAADAAAAAAD7/wMAAAAEAAAAAAD8/wMAAAAEAAAAAAD9/wMAAAAEAAAAAAD+/wIAAAAFAAAAABD+/wMAAAADAAAAAAD//wIAAAAEAAAAAAD//wMAAAADAAAAAAAAAAIAAAAEAAAAAAAAAAMAAAADAAAAAAABAAIAAAADAAAAAAABAAMAAAADAAAAAAACAAIAAAADAAAAAAACAAMAAAADAAAAAAADAAIAAAADAAAAAAADAAMAAAADAAAAAAAEAAIAAAADAAAAAAAEAAMAAAADAAAAAAAFAAIAAAADAAAAAAAFAAMAAAADAAAAAAAGAAIAAAADAAAAAAAGAAMAAAADAAAAAAAHAAIAAAADAAAAAAAHAAMAAAADAAAAAAAIAAIAAAADAAAAAAAIAAMAAAADAAAAAAAJAAIAAAADAAAAAAAJAAMAAAADAAAAAAAKAAIAAAADAAAAAAAKAAMAAAADAAAAAAALAAIAAAADAAAAAAALAAMAAAADAAAAAAAMAAIAAAAGAAAAAAAMAAMAAAAGAAAAAAADAAAAAAAFAAAAABAHAAAAAAAFAAAAAAAEAAAAAAADAAAAAAAGAP//AAAGAAAAAAAFAP//AAADAAAAAAAFAAAAAAADAAAAAAAGAAAAAAADAAAAAAAEAP//AAAFAAAAABAGAP7/AAAFAAAAAAAFAP7/AAAFAAAAABDz/wcAAAAGAAAAABDz/wgAAAAFAAAAADD0/wcAAAADAAAAAAD0/wgAAAADAAAAAAD0/wkAAAAGAAAAABD0/woAAAAFAAAAADD1/wcAAAADAAAAAAD1/wgAAAADAAAAAAD1/wkAAAADAAAAAAD1/woAAAADAAAAAAD1/wsAAAAGAAAAABD1/wwAAAAGAAAAABD1/w0AAAAFAAAAADD2/wcAAAADAAAAAAD2/wgAAAAGAAAAAAD2/wkAAAAGAAAAAAD2/woAAAAGAAAAAAD2/wsAAAAGAAAAAAD2/wwAAAAGAAAAAAD2/w0AAAAFAAAAAFD3/wcAAAAFAAAAAFD5/wcAAAAGAAAAABD5/wgAAAAFAAAAADD6/wcAAAADAAAAAAD6/wgAAAADAAAAAAD6/wkAAAAGAAAAABD6/woAAAAGAAAAABD6/wsAAAAFAAAAADD7/wcAAAADAAAAAAD7/wgAAAADAAAAAAD7/wkAAAADAAAAAAD7/woAAAAGAAAAAAD7/wsAAAAFAAAAAFD8/wcAAAADAAAAAAD8/wgAAAAGAAAAAAD8/wkAAAAFAAAAAFD9/wcAAAAFAAAAAFADAAcAAAAFAAAAADAEAAcAAAADAAAAAAAEAAgAAAAGAAAAABAEAAkAAAAGAAAAABAEAAoAAAAFAAAAADAFAAcAAAADAAAAAAAFAAgAAAADAAAAAAAFAAkAAAADAAAAAAAFAAoAAAADAAAAAAAFAAsAAAAGAAAAABAFAAwAAAAGAAAAABAFAA0AAAAGAAAAABAFAA4AAAAFAAAAADAGAAcAAAADAAAAAAAGAAgAAAADAAAAAAAGAAkAAAADAAAAAAAGAAoAAAADAAAAAAAGAAsAAAADAAAAAAAGAAwAAAAGAAAAAAAGAA0AAAAGAAAAAAAGAA4AAAAFAAAAAFAHAAcAAAADAAAAAAAHAAgAAAADAAAAAAAHAAkAAAAGAAAAAAAHAAoAAAAGAAAAAAAHAAsAAAAFAAAAAFAIAAcAAAADAAAAAAAIAAgAAAAFAAAAAFAJAAcAAAAEAAAAADAKAAcAAAAFAAAAAFDz/wQAAAAGAAAAABDz/wUAAAAGAAAAABDz/wYAAAAGAAAAABD0/wQAAAADAAAAAAD0/wUAAAADAAAAAAD0/wYAAAADAAAAAAD1/wQAAAADAAAAAAD1/wUAAAADAAAAAAD1/wYAAAADAAAAAAD2/wQAAAADAAAAAAD2/wUAAAADAAAAAAD2/wYAAAADAAAAAAD3/wQAAAADAAAAAAD3/wUAAAADAAAAAAD3/wYAAAADAAAAAAD4/wQAAAADAAAAAAD4/wUAAAADAAAAAAD4/wYAAAAGAAAAAED5/wQAAAADAAAAAAD5/wUAAAADAAAAAAD5/wYAAAADAAAAAAD6/wQAAAADAAAAAAD6/wUAAAADAAAAAAD6/wYAAAADAAAAAAD7/wQAAAADAAAAAAD7/wUAAAADAAAAAAD7/wYAAAADAAAAAAD8/wQAAAADAAAAAAD8/wUAAAADAAAAAAD8/wYAAAADAAAAAAD9/wQAAAADAAAAAAD9/wUAAAAGAAAAAAD9/wYAAAAGAAAAAAD+/wQAAAAGAAAAAFD//wQAAAAGAAAAAFAAAAQAAAAGAAAAAFABAAQAAAADAAAAAAABAAUAAAAFAAAAADACAAQAAAADAAAAAAACAAUAAAAGAAAAAEADAAQAAAADAAAAAAADAAUAAAADAAAAAAADAAYAAAAGAAAAABAEAAQAAAADAAAAAAAEAAUAAAADAAAAAAAEAAYAAAADAAAAAAAFAAQAAAADAAAAAAAFAAUAAAADAAAAAAAFAAYAAAADAAAAAAAGAAQAAAADAAAAAAAGAAUAAAADAAAAAAAGAAYAAAADAAAAAAAHAAQAAAADAAAAAAAHAAUAAAADAAAAAAAHAAYAAAADAAAAAAAIAAQAAAADAAAAAAAIAAUAAAADAAAAAAAIAAYAAAADAAAAAAAJAAQAAAADAAAAAAAJAAUAAAADAAAAAAAJAAYAAAADAAAAAAAKAAQAAAADAAAAAAAKAAUAAAADAAAAAAAKAAYAAAAGAAAAAAALAAQAAAADAAAAAAALAAUAAAAFAAAAAFAMAAQAAAAFAAAAACA=")
+tile_set = SubResource("TileSet_iacmt")

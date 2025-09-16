@@ -3,10 +3,11 @@ extends CharacterBody2D
 
 # [name] : [variable type], this is to define what variable type you want to use
 # @export = variable is editable from inspector
-@export var walk_spd : float = 200
-@export var jump_spd : float = -160
+@export var float_height : int = 3
+@export var walk_spd : float = 100
+@export var jump_spd : float = -80
+@export var gravity : float = 5.5
 var jump_count : int = 0
-@export var gravity : float = 8
 
 
 func _ready():
