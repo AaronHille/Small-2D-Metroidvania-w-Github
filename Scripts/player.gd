@@ -9,6 +9,12 @@ extends CharacterBody2D
 @export var gravity : float = 5.5
 var jump_count : int = 0
 
+@onready var anim_sprite := $AnimatedSprite2D
+var left_turn_count : int = 0
+var right_turn_count : int = 0
+
+
+
 
 func _ready():
 	pass
@@ -16,7 +22,10 @@ func _ready():
 func _physics_process(delta : float) -> void:
 	basic_move()
 	velocity.y += gravity
+	animations()
 	move_and_slide()
+
+
 
 
 func basic_move():
@@ -36,3 +45,19 @@ func basic_move():
 		jump_count = -1
 	elif is_on_floor() and jump_count == -1:
 		jump_count = 0
+
+func animations():
+	if velocity.x < 0 and left_turn_count == 0:
+		anim_sprite.play("turn_left")
+		left_turn_count+=1
+		if right_turn_count == 1:
+			right_turn_count-=1
+	elif velocity.x > 0 and right_turn_count == 0:
+		anim_sprite.play("turn_right")
+		right_turn_count+=1
+		if left_turn_count == 1:
+			left_turn_count-=1
+
+
+func player_states():
+	pass

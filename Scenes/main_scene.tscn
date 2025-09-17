@@ -1,8 +1,16 @@
-[gd_scene load_steps=14 format=4 uid="uid://db1m31qyc7m3s"]
+[gd_scene load_steps=16 format=4 uid="uid://db1m31qyc7m3s"]
 
 [ext_resource type="Script" uid="uid://cbx17ojus5epl" path="res://Scripts/player.gd" id="1_jv6wh"]
 [ext_resource type="Texture2D" uid="uid://bwbmg3q6nh8r4" path="res://Sprites/Player/player_8x8-Sheet.png" id="2_x6ack"]
 [ext_resource type="Texture2D" uid="uid://7jl5kdb67q01" path="res://Sprites/Sheets/floorset1_8x8-Sheet.png" id="3_jv6wh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jv6wh"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6ack"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(8, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iacmt"]
 atlas = ExtResource("2_x6ack")
@@ -10,22 +18,33 @@ region = Rect2(0, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ev3c"]
 atlas = ExtResource("2_x6ack")
-region = Rect2(8, 0, 8, 8)
+region = Rect2(0, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_maf8m"]
 atlas = ExtResource("2_x6ack")
-region = Rect2(16, 0, 8, 8)
+region = Rect2(8, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_huasi"]
 atlas = ExtResource("2_x6ack")
-region = Rect2(24, 0, 8, 8)
+region = Rect2(16, 0, 8, 8)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_x6ack"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_iacmt")
+"texture": SubResource("AtlasTexture_jv6wh")
 }, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6ack")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iacmt")
+}],
+"loop": false,
+"name": &"turn_left",
+"speed": 8.0
+}, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6ev3c")
 }, {
@@ -35,9 +54,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_huasi")
 }],
-"loop": true,
-"name": &"new_animation",
-"speed": 5.0
+"loop": false,
+"name": &"turn_right",
+"speed": 8.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jv6wh"]
@@ -81,7 +100,7 @@ script = ExtResource("1_jv6wh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_x6ack")
-animation = &"new_animation"
+animation = &"turn_right"
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(5.5, 5.5)
