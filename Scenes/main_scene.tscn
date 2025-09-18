@@ -1,12 +1,10 @@
-[gd_scene load_steps=16 format=4 uid="uid://db1m31qyc7m3s"]
+[gd_scene load_steps=22 format=4 uid="uid://db1m31qyc7m3s"]
 
-[ext_resource type="Script" uid="uid://cbx17ojus5epl" path="res://Scripts/player.gd" id="1_jv6wh"]
+[ext_resource type="Script" uid="uid://cbx17ojus5epl" path="res://Scripts/player_scripts/player.gd" id="1_jv6wh"]
+[ext_resource type="Script" uid="uid://brq6ypyut8egx" path="res://Scripts/player_scripts/player_states.gd" id="2_iacmt"]
 [ext_resource type="Texture2D" uid="uid://bwbmg3q6nh8r4" path="res://Sprites/Player/player_8x8-Sheet.png" id="2_x6ack"]
+[ext_resource type="Script" uid="uid://cxsmp70kdyimf" path="res://Scripts/player_scripts/states/idle.gd" id="3_iacmt"]
 [ext_resource type="Texture2D" uid="uid://7jl5kdb67q01" path="res://Sprites/Sheets/floorset1_8x8-Sheet.png" id="3_jv6wh"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jv6wh"]
-atlas = ExtResource("2_x6ack")
-region = Rect2(16, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x6ack"]
 atlas = ExtResource("2_x6ack")
@@ -14,49 +12,86 @@ region = Rect2(8, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iacmt"]
 atlas = ExtResource("2_x6ack")
-region = Rect2(0, 0, 8, 8)
+region = Rect2(16, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ev3c"]
 atlas = ExtResource("2_x6ack")
-region = Rect2(0, 0, 8, 8)
+region = Rect2(8, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_maf8m"]
 atlas = ExtResource("2_x6ack")
-region = Rect2(8, 0, 8, 8)
+region = Rect2(24, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_huasi"]
 atlas = ExtResource("2_x6ack")
-region = Rect2(16, 0, 8, 8)
+region = Rect2(32, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1efj"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mai8y"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76v2p"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drdnd"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ioaeq"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(32, 0, 8, 8)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_x6ack"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jv6wh")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_x6ack")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_iacmt")
-}],
-"loop": false,
-"name": &"turn_left",
-"speed": 8.0
 }, {
-"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6ev3c")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_maf8m")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_huasi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1efj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mai8y")
+}],
+"loop": false,
+"name": &"turn_left",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76v2p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_drdnd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ioaeq")
 }],
 "loop": false,
 "name": &"turn_right",
-"speed": 8.0
+"speed": 14.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jv6wh"]
@@ -97,10 +132,15 @@ sources/0 = SubResource("TileSetAtlasSource_x6ack")
 [node name="Player" type="CharacterBody2D" parent="."]
 script = ExtResource("1_jv6wh")
 
+[node name="states" type="Node" parent="Player"]
+script = ExtResource("2_iacmt")
+idle_script = ExtResource("3_iacmt")
+metadata/_custom_type_script = "uid://brq6ypyut8egx"
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_x6ack")
-animation = &"turn_right"
+animation = &"idle"
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(5.5, 5.5)

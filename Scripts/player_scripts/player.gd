@@ -10,8 +10,8 @@ extends CharacterBody2D
 var jump_count : int = 0
 
 @onready var anim_sprite := $AnimatedSprite2D
-var left_turn_count : int = 0
-var right_turn_count : int = 0
+var l_turn : bool = false
+var r_turn : bool = false
 
 
 
@@ -47,16 +47,16 @@ func basic_move():
 		jump_count = 0
 
 func animations():
-	if velocity.x < 0 and left_turn_count == 0:
+	if velocity.x < 0 and !l_turn:
 		anim_sprite.play("turn_left")
-		left_turn_count+=1
-		if right_turn_count == 1:
-			right_turn_count-=1
-	elif velocity.x > 0 and right_turn_count == 0:
+		l_turn = true
+		if r_turn == true:
+			r_turn = false
+	elif velocity.x > 0 and !r_turn:
 		anim_sprite.play("turn_right")
-		right_turn_count+=1
-		if left_turn_count == 1:
-			left_turn_count-=1
+		r_turn = true
+		if l_turn == true:
+			l_turn = false
 
 
 func player_states():
