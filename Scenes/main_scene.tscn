@@ -1,9 +1,12 @@
-[gd_scene load_steps=21 format=4 uid="uid://db1m31qyc7m3s"]
+[gd_scene load_steps=24 format=4 uid="uid://db1m31qyc7m3s"]
 
 [ext_resource type="Script" uid="uid://cbx17ojus5epl" path="res://Scripts/player_scripts/player.gd" id="1_jv6wh"]
 [ext_resource type="Script" uid="uid://brq6ypyut8egx" path="res://Scripts/player_scripts/player_states.gd" id="2_iacmt"]
 [ext_resource type="Texture2D" uid="uid://bwbmg3q6nh8r4" path="res://Sprites/Player/player_8x8-Sheet.png" id="2_x6ack"]
+[ext_resource type="Script" uid="uid://cxsmp70kdyimf" path="res://Scripts/player_scripts/states/idle.gd" id="3_iacmt"]
 [ext_resource type="Texture2D" uid="uid://7jl5kdb67q01" path="res://Sprites/Sheets/floorset1_8x8-Sheet.png" id="3_jv6wh"]
+[ext_resource type="Script" uid="uid://d0odt4bvaukqp" path="res://Scripts/player_scripts/states/walking.gd" id="5_maf8m"]
+[ext_resource type="Script" uid="uid://dty0k0w7sos3q" path="res://Scripts/player_scripts/states/jumping.gd" id="6_huasi"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x6ack"]
 atlas = ExtResource("2_x6ack")
@@ -135,14 +138,26 @@ sources/0 = SubResource("TileSetAtlasSource_x6ack")
 [node name="Player" type="CharacterBody2D" parent="."]
 script = ExtResource("1_jv6wh")
 
-[node name="states" type="Node" parent="Player"]
-script = ExtResource("2_iacmt")
-metadata/_custom_type_script = "uid://brq6ypyut8egx"
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_x6ack")
 animation = &"idle"
+
+[node name="states" type="Node" parent="Player"]
+script = ExtResource("2_iacmt")
+metadata/_custom_type_script = "uid://brq6ypyut8egx"
+
+[node name="idle" type="Node" parent="Player/states"]
+script = ExtResource("3_iacmt")
+metadata/_custom_type_script = "uid://cxsmp70kdyimf"
+
+[node name="walking" type="Node" parent="Player/states"]
+script = ExtResource("5_maf8m")
+metadata/_custom_type_script = "uid://d0odt4bvaukqp"
+
+[node name="jumping" type="Node" parent="Player/states"]
+script = ExtResource("6_huasi")
+metadata/_custom_type_script = "uid://dty0k0w7sos3q"
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(5.5, 5.5)

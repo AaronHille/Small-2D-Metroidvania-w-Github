@@ -2,10 +2,11 @@ extends Node
 
 class_name idle
 
-@onready var anim__sprite := $AnimatedSprite2D
+
+@onready var player := $"../.."
 
 
 
 
 func _process(float) -> void:
-	anim__sprite.play("idle")
+	player.anim_sprite.play("idle")

@@ -2,6 +2,7 @@ extends Node
 
 class_name states
 
+
 enum States {IDLE, WALKING, JUMPING, DASH} #holds all of the states
 
 var state = States.IDLE
@@ -27,7 +28,7 @@ func _physics_process(delta):
 
 
 func idle():
-	print("Idle")
+	#print("Idle")
 	if Input.is_action_pressed("Left") or Input.is_action_pressed("Right"):
 		change_state(States.WALKING)
 	if Input.is_action_just_pressed("Jump"):
