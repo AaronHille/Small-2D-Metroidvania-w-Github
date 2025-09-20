@@ -5,7 +5,6 @@ class_name states
 enum States {IDLE, WALKING, JUMPING, DASH} #holds all of the states
 
 var state = States.IDLE
-@export var idle_script := Script
 
 
 
