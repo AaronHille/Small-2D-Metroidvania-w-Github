@@ -4,9 +4,11 @@ class_name idle
 
 
 @onready var player := $"../.."
+@onready var state := $".."
 
 
 
 
 func _process(float) -> void:
-	player.anim_sprite.play("idle")
+	if state.is_idle == true:
+		player.anim_sprite.play("idle")

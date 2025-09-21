@@ -6,6 +6,11 @@ class_name states
 enum States {IDLE, WALKING, JUMPING, DASH} #holds all of the states
 
 var state = States.IDLE
+@onready var player := $"../.."
+@export var is_idle : bool = true
+@export var is_walking : bool = true
+@export var is_jumping : bool = true
+#@export var is_dash : bool = true #dash not yet created
 
 
 
@@ -28,25 +33,54 @@ func _physics_process(delta):
 
 
 func idle():
-	#print("Idle")
-	if Input.is_action_pressed("Left") or Input.is_action_pressed("Right"):
-		change_state(States.WALKING)
-	if Input.is_action_just_pressed("Jump"):
-		change_state(States.JUMPING)
+	print("Idle")
+	is_idle = true
+	is_walking = false
+	is_jumping = false
+	
+	if is_idle == true:
+		if Input.is_action_pressed("Left") or Input.is_action_pressed("Right"):
+			change_state(States.WALKING)
+			is_idle = false
+			is_walking = true
+			is_jumping = false
+		if Input.is_action_just_pressed("Jump"):
+			change_state(States.JUMPING)
+			is_idle = false
+			is_walking = false
+			is_jumping = true
 
 
 func walking():
 	print("Walking")
-	if Input.is_action_just_pressed("Jump"):
-		change_state(States.JUMPING)
-	if Input.is_action_just_released("Left") or Input.is_action_just_released("Right"):
-		change_state(States.IDLE)
+	is_idle = false
+	is_walking = true
+	is_jumping = false
+	
+	if is_walking == true:
+		if Input.is_action_just_pressed("Jump"):
+			change_state(States.JUMPING)
+			is_idle = false
+			is_walking = false
+			is_jumping = true
+		if Input.is_action_just_released("Left") or Input.is_action_just_released("Right"):
+			change_state(States.IDLE)
+			is_idle = true
+			is_walking = false
+			is_jumping = false
 
 
 func jumping():
 	print("Jumping")
+	is_idle = false
+	is_walking = false
+	is_jumping = true
+	
 	if Input.is_action_just_released("Jump"):
 		change_state(States.WALKING)
+		is_idle = true
+		is_walking = false
+		is_jumping = false
 
 
 func dash():
