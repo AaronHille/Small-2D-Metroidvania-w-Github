@@ -32,6 +32,7 @@ func animations():
 			player.l_turn = true
 			if player.r_turn == true:
 				player.r_turn = false
+
 		elif player.velocity.x > 0 and !player.r_turn:
 			player.anim_sprite.play("turn_right")
 			player.r_turn = true

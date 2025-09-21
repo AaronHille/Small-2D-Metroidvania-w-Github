@@ -10,7 +10,7 @@ var state = States.IDLE
 @export var is_idle : bool = true
 @export var is_walking : bool = true
 @export var is_jumping : bool = true
-#@export var is_dash : bool = true #dash not yet created
+@export var is_dash : bool = true #dash not yet created
 
 
 
@@ -76,11 +76,12 @@ func jumping():
 	is_walking = false
 	is_jumping = true
 	
-	if Input.is_action_just_released("Jump"):
-		change_state(States.WALKING)
-		is_idle = true
-		is_walking = false
-		is_jumping = false
+	if is_jumping == true:
+		if Input.is_action_just_released("Jump"):
+			change_state(States.WALKING)
+			is_idle = true
+			is_walking = false
+			is_jumping = false
 
 
 func dash():

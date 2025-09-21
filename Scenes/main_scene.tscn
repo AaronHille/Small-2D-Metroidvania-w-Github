@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=4 uid="uid://db1m31qyc7m3s"]
+[gd_scene load_steps=27 format=4 uid="uid://db1m31qyc7m3s"]
 
 [ext_resource type="Script" uid="uid://cbx17ojus5epl" path="res://Scripts/player_scripts/player.gd" id="1_jv6wh"]
 [ext_resource type="Script" uid="uid://brq6ypyut8egx" path="res://Scripts/player_scripts/player_states.gd" id="2_iacmt"]
@@ -23,6 +23,18 @@ region = Rect2(8, 0, 8, 8)
 [sub_resource type="AtlasTexture" id="AtlasTexture_maf8m"]
 atlas = ExtResource("2_x6ack")
 region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ewk0"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhp3t"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnsmo"]
+atlas = ExtResource("2_x6ack")
+region = Rect2(32, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_huasi"]
 atlas = ExtResource("2_x6ack")
@@ -65,6 +77,30 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ewk0")
+}],
+"loop": false,
+"name": &"jump_from_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhp3t")
+}],
+"loop": false,
+"name": &"jump_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gnsmo")
+}],
+"loop": false,
+"name": &"jump_right",
 "speed": 5.0
 }, {
 "frames": [{
@@ -141,7 +177,7 @@ script = ExtResource("1_jv6wh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_x6ack")
-animation = &"idle"
+animation = &"jump_right"
 
 [node name="states" type="Node" parent="Player"]
 script = ExtResource("2_iacmt")

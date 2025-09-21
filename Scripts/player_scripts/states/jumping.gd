@@ -11,7 +11,6 @@ class_name jumping
 
 func _physics_process(delta : float) -> void:
 	jump()
-	#player.velocity.y += player.gravity
 	animations()
 	player.move_and_slide()
 
@@ -35,5 +34,7 @@ func jump():
 
 func animations():
 	if state.is_jumping == true:
-		pass
-	pass
+		if player.velocity.x < 0:
+			player.anim_sprite.play("jump_left")
+		elif player.velocity.x > 0:
+			player.anim_sprite.play("jump_right")

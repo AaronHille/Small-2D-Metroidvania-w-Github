@@ -11,4 +11,5 @@ class_name idle
 
 func _process(float) -> void:
 	if state.is_idle == true:
-		player.anim_sprite.play("idle")
+		if !Input.is_action_pressed("Left") or !Input.is_action_pressed("Right"):
+			player.anim_sprite.play("idle")
