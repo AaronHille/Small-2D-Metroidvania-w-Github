@@ -32,9 +32,14 @@ func animations():
 			player.l_turn = true
 			if player.r_turn == true:
 				player.r_turn = false
-
 		elif player.velocity.x > 0 and !player.r_turn:
 			player.anim_sprite.play("turn_right")
 			player.r_turn = true
 			if player.l_turn == true:
 				player.l_turn = false
+		
+		#facing correct direction whilst player is airborne
+		elif !player.is_on_floor() and player.velocity.x < 0:
+			player.anim_sprite.play("jump_left")
+		elif !player.is_on_floor() and player.velocity.x > 0:
+			player.anim_sprite.play("jump_right")

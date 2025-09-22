@@ -16,7 +16,7 @@ func _physics_process(delta : float) -> void:
 
 
 func jump():
-	if Input.is_action_just_pressed("Jump") and player.jump_count == 0:
+	if player.is_on_floor() and Input.is_action_just_pressed("Jump") and player.jump_count == 0:
 		player.velocity.y = player.jump_spd
 		player.jump_count += 1
 		
